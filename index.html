@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Osman Şevki Uludağ - Çok Yönlü Bir Deha</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap');
+        body { font-family: 'Poppins', sans-serif; }
+        .tab-btn {
+            transition: all 0.3s ease;
+        }
+        .tab-btn.active {
+            background: linear-gradient(to right, #ec4899, #8b5cf6);
+            color: white;
+            transform: scale(1.05);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+        }
+        .quiz-btn:hover {
+            transform: translateY(-2px);
+        }
+        .gallery-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .gallery-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 20px -5px rgba(0, 0, 0, 0.15);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-yellow-200 via-pink-300 to-purple-400 min-h-screen p-4 md:p-8 text-gray-800">
+
+    <div class="max-w-5xl mx-auto glass-panel rounded-3xl shadow-2xl overflow-hidden border border-white/50">
+        <!-- Başlık Alanı -->
+        <div class="bg-gradient-to-r from-violet-600 to-fuchsia-600 p-8 text-center text-white">
+            <h1 class="text-4xl font-extrabold mb-2 tracking-tight">Keşiş Dağı'ndan Uludağ'a</h1>
+            <p class="text-xl font-light">Bir Hekim, Bestekâr ve Asker: Dr. Osman Şevki Uludağ</p>
+        </div>
+
+        <!-- Sekmeler -->
+        <div class="flex flex-wrap justify-center gap-3 p-6 bg-white/50 border-b border-gray-200">
+            <button onclick="openTab('hayati')" id="btn-hayati" class="tab-btn active px-5 py-2 md:py-3 rounded-full font-semibold text-gray-600 bg-white shadow-sm border border-gray-100 text-sm md:text-base">Hayatı ve Kimliği</button>
+            <button onclick="openTab('eserleri')" id="btn-eserleri" class="tab-btn px-5 py-2 md:py-3 rounded-full font-semibold text-gray-600 bg-white shadow-sm border border-gray-100 text-sm md:text-base">Kitap ve Besteleri</button>
+            <button onclick="openTab('uludag')" id="btn-uludag" class="tab-btn px-5 py-2 md:py-3 rounded-full font-semibold text-gray-600 bg-white shadow-sm border border-gray-100 text-sm md:text-base">Keşiş Dağı'ndan Uludağ'a</button>
+            <button onclick="openTab('muzeler')" id="btn-muzeler" class="tab-btn px-5 py-2 md:py-3 rounded-full font-semibold text-gray-600 bg-white shadow-sm border border-gray-100 text-sm md:text-base">Müze Gezilerimiz</button>
+            <button onclick="openTab('sanat')" id="btn-sanat" class="tab-btn px-5 py-2 md:py-3 rounded-full font-semibold text-gray-600 bg-white shadow-sm border border-gray-100 text-sm md:text-base">Sanat Atölyemiz</button>
+            <button onclick="openTab('oyun')" id="btn-oyun" class="tab-btn px-5 py-2 md:py-3 rounded-full font-semibold text-gray-600 bg-white shadow-sm border border-gray-100 text-sm md:text-base">Bilgi Yarışması</button>
+            <button onclick="openTab('yansitma')" id="btn-yansitma" class="tab-btn px-5 py-2 md:py-3 rounded-full font-semibold text-gray-600 bg-white shadow-sm border border-gray-100 text-sm md:text-base">Benim İlhamım</button>
+        </div>
+
+        <!-- İÇERİK: HAYATI -->
+        <div id="hayati" class="p-8 tab-content block">
+            <div class="flex flex-col md:flex-row gap-8 items-center">
+                <!-- Osman Şevki Bey'in Fotoğrafları (O.S.23.jpg & O.S.27.jpg) -->
+                <div class="w-full md:w-1/2 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div onclick="openModal('O.S.23.jpg', 'Dr. Osman Şevki Uludağ')" class="cursor-pointer">
+                        <img src="O.S.23.jpg" onerror="this.src='https://placehold.co/400x500/ede9fe/5b21b6?text=O.S.23.jpg'" alt="Dr. Osman Şevki Uludağ" class="w-full h-72 rounded-2xl shadow-xl border-4 border-white transform hover:rotate-1 transition duration-500 object-cover">
+                    </div>
+                    <div onclick="openModal('O.S.27.jpg', 'Dr. Osman Şevki Uludağ')" class="cursor-pointer">
+                        <img src="O.S.27.jpg" onerror="this.src='https://placehold.co/400x500/fae8ff/86198f?text=O.S.27.jpg'" alt="Dr. Osman Şevki Uludağ Arşiv" class="w-full h-72 rounded-2xl shadow-xl border-4 border-white transform hover:-rotate-1 transition duration-500 object-cover">
+                    </div>
+                </div>
+                <div class="w-full md:w-1/2 space-y-4">
+                    <h2 class="text-3xl font-bold text-violet-700">Çok Yönlü Bir Rol Model</h2>
+                    <p class="text-lg leading-relaxed">
+                        1889 yılında Bursa'da doğan Dr. Osman Şevki Uludağ, sadece bir alanda değil, birçok farklı alanda zirveye ulaşmış bir <strong>polimat (çok yönlü deha)</strong> örneğidir. O; cephelerde savaşmış kahraman bir asker, veremle mücadele eden öncü bir radyoloji hekimi, milletvekili ve ruhumuzu dinlendiren bir neyzendir.
+                    </p>
+                    <p class="text-lg leading-relaxed text-gray-600">
+                        Sanata ve bilime aynı anda tutkuyla bağlı olan Osman Şevki Bey'in hayatı, günümüzde yeteneklerini farklı alanlarda geliştirmek isteyen özel yetenekli öğrencilerimiz için harika bir ilham kaynağıdır.
+                    </p>
+                </div>
+            </div>
+
+            <!-- PODCAST BÖLÜMÜ -->
+            <div class="mt-12 bg-indigo-50 rounded-3xl p-6 md:p-8 shadow-inner border border-indigo-100 transform transition duration-500 hover:scale-[1.01]">
+                <h3 class="text-2xl md:text-3xl font-bold text-indigo-700 mb-4 flex items-center border-b-2 border-indigo-200 pb-3">
+                    <span class="text-4xl mr-3">🎙️</span> Podcast: Dr. Osman Şevki Uludağ Kimdir?
+                </h3>
+                <p class="mb-6 text-lg text-gray-700">
+                    Onun çok yönlü ve ilham verici hayat hikayesini hazırladığımız bu özel belgesel podcast'ten dinleyebilirsiniz.
+                </p>
+                <div class="rounded-2xl overflow-hidden shadow-2xl border-4 border-indigo-300 bg-black max-w-4xl mx-auto">
+                    <video controls class="w-full h-auto max-h-[400px] object-cover">
+                        <source src="Osman Sevki Uludag.mp4" type="video/mp4">
+                        Tarayıcınız video etiketini desteklemiyor. Lütfen videoyu indirin veya tarayıcınızı güncelleyin.
+                    </video>
+                </div>
+            </div>
+        </div>
+
+        <!-- İÇERİK: ESERLERİ -->
+        <div id="eserleri" class="p-8 tab-content hidden">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Kitaplar -->
+                <div class="bg-orange-50 rounded-2xl p-6 shadow-inner border border-orange-100">
+                    <h3 class="text-2xl font-bold text-orange-600 mb-4 flex items-center">
+                        <span class="text-3xl mr-2">📚</span> Edebi ve Bilimsel Eserleri
+                    </h3>
+                    <p class="mb-4 text-gray-700">
+                        Tıp tarihi üzerine Türkiye'deki ilk kapsamlı eserleri veren Osman Şevki Bey, Bursa'nın kültürel mirasına da büyük katkı sağlamıştır.
+                    </p>
+                    <ul class="space-y-3 text-gray-800">
+                        <li class="flex items-start"><span class="text-orange-500 font-bold mr-2">✓</span> <strong>Bursa ve Uludağ (1928):</strong> Şehrin tarihi, coğrafyası ve Uludağ'ın güzelliklerini anlatan başyapıtı.</li>
+                        <li class="flex items-start"><span class="text-orange-500 font-bold mr-2">✓</span> <strong>Beş Buçuk Asırlık Türk Tababeti Tarihi:</strong> Tıp tarihine ışık tutan eşsiz araştırması.</li>
+                        <li class="flex items-start"><span class="text-orange-500 font-bold mr-2">✓</span> <strong>Yeşil Cami:</strong> Bursa'nın mimari incisini anlattığı eseri.</li>
+                        <li class="flex items-start"><span class="text-orange-500 font-bold mr-2">✓</span> <strong>Bursa Kumaşları (1937):</strong> Bursa'nın geleneksel dokuma kültürünü incelediği eseri.</li>
+                    </ul>
+                </div>
+                
+                <!-- Müzik/Video -->
+                <div class="bg-emerald-50 rounded-2xl p-6 shadow-inner border border-emerald-100">
+                    <h3 class="text-2xl font-bold text-emerald-600 mb-4 flex items-center">
+                        <span class="text-3xl mr-2">🎶</span> Musiki Hayatı ve Besteleri
+                    </h3>
+                    <p class="mb-4 text-gray-700">
+                        Zekaizâde Hafız Ahmet'ten meşk eden Osman Şevki Bey usta bir neyzendi. 120 civarında bestesi TRT repertuvarında yer almaktadır. Kendi bestelerinden birini aşağıdan dinleyebilirsiniz:
+                    </p>
+                    <div class="rounded-xl overflow-hidden shadow-lg border-4 border-emerald-300 bg-black">
+                        <video controls class="w-full h-auto max-h-64 object-contain">
+                            <source src="Dr Osman Şevki Uludağ - Ferahfeza ağır semai_ Bağ zar-ı aşka girdim.mp4" type="video/mp4">
+                            Tarayıcınız video etiketini desteklemiyor. Lütfen videoyu indirin veya tarayıcınızı güncelleyin.
+                        </video>
+                    </div>
+                </div>
+            </div>
+
+            <!-- YENİ EKLENEN: GENÇ OSMAN TÜRKÜSÜ İCRASI -->
+            <div class="mt-8 bg-pink-50 rounded-2xl p-6 md:p-8 shadow-inner border border-pink-100">
+                <h3 class="text-2xl font-bold text-pink-600 mb-3 flex items-center">
+                    <span class="text-3xl mr-2">🎵</span> Genç Osman Türküsü İcrası (Kestel BİLSEM)
+                </h3>
+                <p class="mb-5 text-gray-700 leading-relaxed">
+                    Dr. Osman Şevki Uludağ'ın derleyerek musiki mirasımıza kazandırdığı ünlü <strong>"Genç Osman"</strong> türküsü, BİLSEM müzik öğretmenimiz Serap Hoca ve öğrencilerimiz tarafından icra edilerek kayıt altına alınmıştır:
+                </p>
+                <div class="rounded-2xl overflow-hidden shadow-xl border-4 border-pink-300 bg-black max-w-3xl mx-auto">
+                    <video controls class="w-full h-auto max-h-80 object-contain">
+                        <source src="Serap Hoca Genç Osman Türküsü.mp4" type="video/mp4">
+                        Tarayıcınız video etiketini desteklemiyor. Lütfen videoyu indirin veya tarayıcınızı güncelleyin.
+                    </video>
+                </div>
+            </div>
+        </div>
+
+        <!-- İÇERİK: KEŞİŞ DAĞI'NDAN ULUDAĞ'A -->
+        <div id="uludag" class="p-8 tab-content hidden">
+            <div class="bg-blue-50 rounded-2xl p-8 shadow-inner border border-blue-100 max-w-4xl mx-auto">
+                <h2 class="text-3xl font-bold text-blue-700 mb-6 flex items-center border-b-2 border-blue-200 pb-3">
+                    <span class="text-4xl mr-3">🏔️</span> Dağın İsim Babası
+                </h2>
+                <div class="space-y-6 text-lg text-gray-700 leading-relaxed">
+                    <p>
+                        Bursa'nın heybetli simgesi olan dağ, yüzyıllar boyunca antik dönemden gelen ismiyle <strong>Keşiş Dağı</strong> (Olympos) olarak anılmıştır. Ancak bu durum, Cumhuriyet'in ilk yıllarında gerçekleşen tarihi bir tırmanışla değişecektir.
+                    </p>
+                    <p>
+                        <strong>Yıl 1925...</strong> Osman Şevki Bey, Coğrafya Encümeni üyeleriyle birlikte bu görkemli zirveye zorlu bir tırmanış gerçekleştirir. Dağın eteklerinden zirvesine kadar gördüğü eşsiz doğa, sislerin arasındaki heybetli duruş onu o kadar derinden etkiler ki, o anki coşkuyla arkadaşlarına döner ve şöyle der:
+                    </p>
+                    <blockquote class="text-2xl font-semibold text-center text-blue-800 italic my-6 px-4">
+                        "Bu dağ keşişlerin değil, ne ulu bir dağ! Bunun adı <span class="text-violet-600 font-extrabold underline">Uludağ</span> olmalı!"
+                    </blockquote>
+                    <div class="bg-white p-6 rounded-xl shadow-md border-l-4 border-blue-500 mt-6 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 p-4 opacity-10 text-6xl">💯</div>
+                        <h4 class="font-bold text-blue-800 text-2xl mb-2">100. Yıl Anısına...</h4>
+                        <p class="text-blue-900 text-lg">
+                            Osman Şevki Bey'in bu anlamlı teklifi ilgili makamlarca hemen kabul edilir ve 1925 yılından itibaren dağın resmi adı <strong>Uludağ</strong> olarak tescillenir. Osman Şevki Bey, Soyadı Kanunu çıktığında da dağa olan bu derin sevgi ve bağından dolayı "Uludağ" soyadını alacaktır. Bizler de bu projeyle, Uludağ isminin verilişinin <strong>100. yılında</strong> onun aziz hatırasını yaşatıyoruz.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- YENİ EKLENEN: RADYO TİYATROSU BÖLÜMÜ -->
+            <div class="mt-8 bg-purple-50 rounded-2xl p-8 shadow-inner border border-purple-100 max-w-4xl mx-auto">
+                <h3 class="text-2xl md:text-3xl font-bold text-purple-700 mb-4 flex items-center border-b-2 border-purple-200 pb-3">
+                    <span class="text-4xl mr-3">🎭</span> Radyo Tiyatrosu: O Tarihi Gün (1925)
+                </h3>
+                <p class="mb-6 text-lg text-gray-700">
+                    1925 yılında Coğrafya Encümeni üyeleriyle gerçekleşen zirve tırmanışını ve dağa "Uludağ" isminin verildiği o tarihi anı hazırladığımız kısa animasyonlu radyo tiyatrosundan dinleyip izleyebilirsiniz:
+                </p>
+                <div class="rounded-2xl overflow-hidden shadow-2xl border-4 border-purple-300 bg-black">
+                    <video controls class="w-full h-auto max-h-[400px] object-cover">
+                        <source src="Dr.mp4" type="video/mp4">
+                        Tarayıcınız video etiketini desteklemiyor. Lütfen videoyu indirin veya tarayıcınızı güncelleyin.
+                    </video>
+                </div>
+            </div>
+        </div>
+
+        <!-- YENİ SEKME: MÜZE GEZİLERİMİZ -->
+        <div id="muzeler" class="p-8 tab-content hidden space-y-10">
+            <div class="text-center max-w-3xl mx-auto">
+                <h2 class="text-3xl font-bold text-violet-700 mb-3">Yerinde Tarih: Müze Gezilerimiz</h2>
+                <p class="text-gray-600 text-lg">
+                    Dr. Osman Şevki Uludağ'ın hekimlik eşyalarını, tasarımlarını ve Uludağ isminin verilişine dair resmî arşiv belgelerini yerinde incelemek için <strong>Bursa Kent Müzesi</strong> ve <strong>Bursa Ceyhun İrgil Sağlık Müzesi</strong>'ni ziyaret ettik.
+                </p>
+            </div>
+
+            <!-- 1. BURSA KENT MÜZESİ -->
+            <div class="bg-sky-50 rounded-2xl p-6 md:p-8 shadow-inner border border-sky-100">
+                <h3 class="text-2xl font-bold text-sky-700 mb-3 flex items-center">
+                    <span class="text-3xl mr-2">🏛️</span> Bursa Kent Müzesi: "Uludağ 100 Yaşında" Sergisi
+                </h3>
+                <p class="text-gray-700 mb-6 leading-relaxed">
+                    Bursa Kent Müzesi'nde yer alan <strong>"Uludağ 100 Yaşında"</strong> bölümünde; dağın antik çağdaki <em>Bithynian Olympos</em> ve Osmanlı dönemindeki <em>Keşiş Dağı</em> adlarından 1925 yılında <strong>Uludağ</strong> adını alışını, 5 Ağustos 1925 tarihli zirve tırmanış fotoğrafını ve 24 Eylül 1925 tarihli resmî isim değişikliği kararını inceledik.
+                </p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
+                    <div onclick="openModal('Müze 1.jpeg', 'Bursa Kent Müzesi - Uludağ 100 Yaşında Sergisi (1)')" class="gallery-card bg-white rounded-xl overflow-hidden shadow-md border border-sky-100 cursor-pointer">
+                        <img src="Müze 1.jpeg" onerror="this.src='https://placehold.co/600x400/e0f2fe/0369a1?text=M%C3%BCze+1.jpeg'" alt="Bursa Kent Müzesi 1" class="w-full h-48 object-cover">
+                        <p class="p-3 text-xs font-semibold text-sky-800 text-center">Bursa Kent Müzesi Gözlemi 1</p>
+                    </div>
+                    <div onclick="openModal('Müze 2.jpeg', 'Bursa Kent Müzesi - Uludağ 100 Yaşında Sergisi (2)')" class="gallery-card bg-white rounded-xl overflow-hidden shadow-md border border-sky-100 cursor-pointer">
+                        <img src="Müze 2.jpeg" onerror="this.src='https://placehold.co/600x400/e0f2fe/0369a1?text=M%C3%BCze+2.jpeg'" alt="Bursa Kent Müzesi 2" class="w-full h-48 object-cover">
+                        <p class="p-3 text-xs font-semibold text-sky-800 text-center">Bursa Kent Müzesi Gözlemi 2</p>
+                    </div>
+                    <div onclick="openModal('Müze 3.jpeg', 'Bursa Kent Müzesi - Uludağ 100 Yaşında Sergisi (3)')" class="gallery-card bg-white rounded-xl overflow-hidden shadow-md border border-sky-100 cursor-pointer">
+                        <img src="Müze 3.jpeg" onerror="this.src='https://placehold.co/600x400/e0f2fe/0369a1?text=M%C3%BCze+3.jpeg'" alt="Bursa Kent Müzesi 3" class="w-full h-48 object-cover">
+                        <p class="p-3 text-xs font-semibold text-sky-800 text-center">Bursa Kent Müzesi Gözlemi 3</p>
+                    </div>
+                    <div onclick="openModal('Müze 4.jpeg', 'Bursa Kent Müzesi - Uludağ 100 Yaşında Sergisi (4)')" class="gallery-card bg-white rounded-xl overflow-hidden shadow-md border border-sky-100 cursor-pointer">
+                        <img src="Müze 4.jpeg" onerror="this.src='https://placehold.co/600x400/e0f2fe/0369a1?text=M%C3%BCze+4.jpeg'" alt="Bursa Kent Müzesi 4" class="w-full h-48 object-cover">
+                        <p class="p-3 text-xs font-semibold text-sky-800 text-center">Bursa Kent Müzesi Gözlemi 4</p>
+                    </div>
+                    <div onclick="openModal('Müze 5.jpeg', 'Bursa Kent Müzesi - Uludağ 100 Yaşında Sergisi (5)')" class="gallery-card bg-white rounded-xl overflow-hidden shadow-md border border-sky-100 cursor-pointer">
+                        <img src="Müze 5.jpeg" onerror="this.src='https://placehold.co/600x400/e0f2fe/0369a1?text=M%C3%BCze+5.jpeg'" alt="Bursa Kent Müzesi 5" class="w-full h-48 object-cover">
+                        <p class="p-3 text-xs font-semibold text-sky-800 text-center">Bursa Kent Müzesi Gözlemi 5</p>
+                    </div>
+                    <div onclick="openModal('Müze 6.jpeg', 'Bursa Kent Müzesi - Uludağ 100 Yaşında Sergisi (6)')" class="gallery-card bg-white rounded-xl overflow-hidden shadow-md border border-sky-100 cursor-pointer">
+                        <img src="Müze 6.jpeg" onerror="this.src='https://placehold.co/600x400/e0f2fe/0369a1?text=M%C3%BCze+6.jpeg'" alt="Bursa Kent Müzesi 6" class="w-full h-48 object-cover">
+                        <p class="p-3 text-xs font-semibold text-sky-800 text-center">Bursa Kent Müzesi Gözlemi 6</p>
+                    </div>
+                    <div onclick="openModal('Müze 7.jpeg', 'Bursa Kent Müzesi - Uludağ 100 Yaşında Sergisi (7)')" class="gallery-card bg-white rounded-xl overflow-hidden shadow-md border border-sky-100 cursor-pointer">
+                        <img src="Müze 7.jpeg" onerror="this.src='https://placehold.co/600x400/e0f2fe/0369a1?text=M%C3%BCze+7.jpeg'" alt="Bursa Kent Müzesi 7" class="w-full h-48 object-cover">
+                        <p class="p-3 text-xs font-semibold text-sky-800 text-center">Bursa Kent Müzesi Gözlemi 7</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. BURSA CEYHUN İRGİL SAĞLIK MÜZESİ -->
+            <div class="bg-teal-50 rounded-2xl p-6 md:p-8 shadow-inner border border-teal-100">
+                <h3 class="text-2xl font-bold text-teal-700 mb-3 flex items-center">
+                    <span class="text-3xl mr-2">🩺</span> Bursa Ceyhun İrgil Sağlık Müzesi İncelememiz
+                </h3>
+                <p class="text-gray-700 mb-6 leading-relaxed">
+                    Bursa Ceyhun İrgil Sağlık Müzesi'nde Dr. Osman Şevki Uludağ'ın hekimlikte kullandığı tıbbi eşyaları, hasır seyahat bavulunu, kitaplarının ilk baskılarını ve <strong>kızı için Bursa'ya özgü geleneksel desenlerden tasarladığı elbiseyi</strong> yerinde gözlemledik.
+                </p>
+
+                <!-- Sağlık Müzesi Videosu -->
+                <div class="rounded-2xl overflow-hidden shadow-xl border-4 border-teal-300 bg-black max-w-3xl mx-auto mb-8">
+                    <video controls class="w-full h-auto max-h-[400px] object-contain">
+                        <source src="Sağlık Müzesi 1(1).mp4" type="video/mp4">
+                        Tarayıcınız video etiketini desteklemiyor.
+                    </video>
+                </div>
+
+                <!-- Sağlık Müzesi Fotoğrafları -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
+                    <div onclick="openModal(this.querySelector('img').src, 'Bursa Ceyhun İrgil Sağlık Müzesi (1)')" class="gallery-card bg-white rounded-xl overflow-hidden shadow-md border border-teal-100 cursor-pointer">
+                        <img src="Sağlık Müzesi 2(2).jpeg" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='Sağlık Müzesi 2(2).jpg';}else{this.src='https://placehold.co/600x400/ccfbf1/115e59?text=Sa%C4%9Fl%C4%B1k+M%C3%BCzesi+2(2)';}" alt="Sağlık Müzesi 2" class="w-full h-48 object-cover">
+                        <p class="p-3 text-xs font-semibold text-teal-800 text-center">Sağlık Müzesi İncelemesi 1</p>
+                    </div>
+                    <div onclick="openModal('Sağlık Müzesi 4(3).jpeg', 'Bursa Ceyhun İrgil Sağlık Müzesi (2)')" class="gallery-card bg-white rounded-xl overflow-hidden shadow-md border border-teal-100 cursor-pointer">
+                        <img src="Sağlık Müzesi 4(3).jpeg" onerror="this.src='https://placehold.co/600x400/ccfbf1/115e59?text=Sa%C4%9Fl%C4%B1k+M%C3%BCzesi+4(3).jpeg'" alt="Sağlık Müzesi 4" class="w-full h-48 object-cover">
+                        <p class="p-3 text-xs font-semibold text-teal-800 text-center">Sağlık Müzesi İncelemesi 2</p>
+                    </div>
+                    <div onclick="openModal('Sağlık Müzesi 5.jpeg', 'Bursa Ceyhun İrgil Sağlık Müzesi (3)')" class="gallery-card bg-white rounded-xl overflow-hidden shadow-md border border-teal-100 cursor-pointer">
+                        <img src="Sağlık Müzesi 5.jpeg" onerror="this.src='https://placehold.co/600x400/ccfbf1/115e59?text=Sa%C4%9Fl%C4%B1k+M%C3%BCzesi+5.jpeg'" alt="Sağlık Müzesi 5" class="w-full h-48 object-cover">
+                        <p class="p-3 text-xs font-semibold text-teal-800 text-center">Sağlık Müzesi İncelemesi 3</p>
+                    </div>
+                    <div onclick="openModal('Sağlık Müzesi 6(5).jpeg', 'Bursa Ceyhun İrgil Sağlık Müzesi (4)')" class="gallery-card bg-white rounded-xl overflow-hidden shadow-md border border-teal-100 cursor-pointer">
+                        <img src="Sağlık Müzesi 6(5).jpeg" onerror="this.src='https://placehold.co/600x400/ccfbf1/115e59?text=Sa%C4%9Fl%C4%B1k+M%C3%BCzesi+6(5).jpeg'" alt="Sağlık Müzesi 6" class="w-full h-48 object-cover">
+                        <p class="p-3 text-xs font-semibold text-teal-800 text-center">Sağlık Müzesi İncelemesi 4</p>
+                    </div>
+                    <div onclick="openModal('Sağlık Müzesi 7(6).jpeg', 'Bursa Ceyhun İrgil Sağlık Müzesi (5)')" class="gallery-card bg-white rounded-xl overflow-hidden shadow-md border border-teal-100 cursor-pointer">
+                        <img src="Sağlık Müzesi 7(6).jpeg" onerror="this.src='https://placehold.co/600x400/ccfbf1/115e59?text=Sa%C4%9Fl%C4%B1k+M%C3%BCzesi+7(6).jpeg'" alt="Sağlık Müzesi 7" class="w-full h-48 object-cover">
+                        <p class="p-3 text-xs font-semibold text-teal-800 text-center">Sağlık Müzesi İncelemesi 5</p>
+                    </div>
+                    <div onclick="openModal('Sağlık Müzesi 8(8).jpeg', 'Bursa Ceyhun İrgil Sağlık Müzesi (6)')" class="gallery-card bg-white rounded-xl overflow-hidden shadow-md border border-teal-100 cursor-pointer">
+                        <img src="Sağlık Müzesi 8(8).jpeg" onerror="this.src='https://placehold.co/600x400/ccfbf1/115e59?text=Sa%C4%9Fl%C4%B1k+M%C3%BCzesi+8(8).jpeg'" alt="Sağlık Müzesi 8" class="w-full h-48 object-cover">
+                        <p class="p-3 text-xs font-semibold text-teal-800 text-center">Sağlık Müzesi İncelemesi 6</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- YENİ SEKME: SANAT ATÖLYEMİZ (YAĞLI BOYA & BURSA KUMAŞLARI) -->
+        <div id="sanat" class="p-8 tab-content hidden">
+            <div class="text-center max-w-3xl mx-auto mb-8">
+                <h2 class="text-3xl font-bold text-violet-700 mb-3">Öğrenci Sanat Atölyemiz</h2>
+                <p class="text-gray-600 text-lg">
+                    Kestel BİLSEM öğrencilerimiz, Dr. Osman Şevki Uludağ'ın çok yönlü mirasını görsel sanatlar atölyemizde yağlı boya portre ve Bursa kumaşları desen çalışmalarıyla yeniden yorumladı.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+                <!-- Yağlı Boya Portre (Resmin tam boyutuna göre uyarlanan çerçeve) -->
+                <div class="bg-violet-50 rounded-2xl p-6 shadow-inner border border-violet-100">
+                    <h3 class="text-2xl font-bold text-violet-700 mb-4 flex items-center">
+                        <span class="text-3xl mr-2">🎨</span> Yağlı Boya Portre Çalışması
+                    </h3>
+                    <div onclick="openModal(this.querySelector('img').src, 'Öğrencilerimizin Çizdiği Yağlı Boya Portre')" class="rounded-xl overflow-hidden shadow-lg border-4 border-white mb-4 cursor-pointer bg-violet-100/40 p-2 flex items-center justify-center">
+                        <img src="Osman Şevki Uludağ.jpeg" onerror="this.src='https://placehold.co/450x600/ede9fe/5b21b6?text=Osman+%C5%9Eevki+Uluda%C4%9F.jpeg'" alt="Yağlı Boya Portre" class="w-full h-auto max-h-[550px] object-contain rounded-lg hover:scale-[1.02] transition duration-500">
+                    </div>
+                    <p class="text-gray-700 leading-relaxed">
+                        Görsel sanatlar öğrencilerimiz tarafından tuval üzerine yağlı boya tekniğiyle çizilen Dr. Osman Şevki Uludağ portresi.
+                    </p>
+                </div>
+
+                <!-- Bursa Kumaşları Desen Atölyesi (Resmin tam boyutuna göre uyarlanan çerçeve) -->
+                <div class="bg-rose-50 rounded-2xl p-6 shadow-inner border border-rose-100">
+                    <h3 class="text-2xl font-bold text-rose-700 mb-4 flex items-center">
+                        <span class="text-3xl mr-2">🧵</span> Bursa Kumaşları Desen Atölyesi
+                    </h3>
+                    <div onclick="openModal(this.querySelector('img').src, 'Bursa Kumaşları Desen Boyama Çalışmaları')" class="rounded-xl overflow-hidden shadow-lg border-4 border-white mb-4 cursor-pointer bg-rose-100/40 p-2 flex items-center justify-center">
+                        <img src="Bursa Desenleri 1.jpeg" onerror="this.src='https://placehold.co/450x600/ffe4e6/9f1239?text=Bursa+Desenleri+1.jpeg'" alt="Bursa Kumaşları Desenleri" class="w-full h-auto max-h-[550px] object-contain rounded-lg hover:scale-[1.02] transition duration-500">
+                    </div>
+                    <p class="text-gray-700 leading-relaxed">
+                        Dr. Osman Şevki Uludağ'ın <em>"Bursa Kumaşları"</em> makalesi ve Sağlık Müzesi'nde gördüğümüz, kızı için tasarladığı Bursa motifli elbiseden esinlenerek öğrencilerimizin kumaş üzerine boyadığı geleneksel Bursa desenleri.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- İÇERİK: BİLGİ YARIŞMASI (10 Soru) -->
+        <div id="oyun" class="p-8 tab-content hidden text-center min-h-[400px] flex flex-col justify-center items-center">
+            <div id="quiz-container" class="w-full max-w-2xl bg-white p-8 rounded-2xl shadow-xl">
+                <div class="flex justify-between items-center mb-6">
+                    <span id="question-count" class="text-sm font-bold text-gray-400 uppercase tracking-wider">Soru 1 / 10</span>
+                    <span class="px-3 py-1 bg-yellow-100 text-yellow-700 rounded-full font-bold text-sm">Puan: <span id="score">0</span></span>
+                </div>
+                
+                <h2 id="question-text" class="text-2xl font-bold text-gray-800 mb-8 min-h-[60px]">Soru yükleniyor...</h2>
+                
+                <div id="options-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Butonlar JavaScript ile gelecek -->
+                </div>
+            </div>
+            
+            <div id="result-container" class="hidden w-full max-w-xl bg-white p-8 rounded-2xl shadow-xl">
+                <h2 class="text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-violet-500 mb-4">Harika İş Çıkardın!</h2>
+                <p class="text-2xl mb-6 text-gray-600">Toplam Puanın: <span id="final-score" class="font-bold text-violet-600 text-3xl">0</span></p>
+                <p class="text-lg text-gray-500 mb-8">Osman Şevki Uludağ'ın çok yönlü hayatı, senin de yeteneklerini farklı alanlarda geliştirmene ilham olsun. Şimdi 'Benim İlhamım' sekmesine giderek duygularını kağıda dökme zamanı!</p>
+                <button onclick="startQuiz()" class="px-8 py-4 bg-gradient-to-r from-violet-500 to-fuchsia-500 text-white font-bold rounded-full shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition duration-300">Yeniden Oyna</button>
+            </div>
+        </div>
+
+        <!-- İÇERİK: BENİM İLHAMIM (YANSITMA ALANI) -->
+        <div id="yansitma" class="p-8 tab-content hidden">
+            <div class="max-w-3xl mx-auto bg-white rounded-2xl p-8 shadow-xl border border-indigo-100">
+                <h2 class="text-3xl font-bold text-indigo-700 mb-4 text-center">Geleceğe Not Düş</h2>
+                <p class="text-gray-600 text-center mb-6">Dr. Osman Şevki Uludağ'ın hayatında seni en çok etkileyen özellik ne oldu? Onun gibi çok yönlü bir insan (polimat) olmak, ileride kendi yeteneklerini nasıl şekillendirmene ilham veriyor? Düşüncelerini aşağıya yazıp bilgisayarına indirebilirsin.</p>
+                
+                <div class="mb-4">
+                    <label for="student-name" class="block text-sm font-semibold text-gray-700 mb-1">Adın ve Soyadın:</label>
+                    <input type="text" id="student-name" placeholder="Örn: Ayşe Yılmaz" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                </div>
+
+                <div class="mb-6">
+                    <label for="student-reflection" class="block text-sm font-semibold text-gray-700 mb-1">Düşüncelerim ve Aldığım İlham:</label>
+                    <textarea id="student-reflection" rows="8" placeholder="Osman Şevki Bey'in hem hekim hem de neyzen olduğunu öğrendiğimde..." class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none"></textarea>
+                </div>
+                
+                <div class="text-center">
+                    <p id="form-warning" class="hidden mb-4 p-3 rounded-lg bg-red-100 text-red-700 text-sm font-semibold"></p>
+                    <button onclick="exportToWord()" class="px-8 py-4 bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-bold rounded-full shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition duration-300 flex items-center justify-center mx-auto">
+                        <span class="mr-2 text-xl">📄</span> Word Olarak Kaydet
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Fotoğraf Büyütme Penceresi (Lightbox) -->
+    <div id="image-modal" onclick="closeModal()" class="fixed inset-0 bg-black/80 hidden items-center justify-center z-50 p-4">
+        <div onclick="event.stopPropagation()" class="relative max-w-4xl w-full bg-white rounded-2xl overflow-hidden shadow-2xl">
+            <button onclick="closeModal()" class="absolute top-3 right-3 w-10 h-10 rounded-full bg-black/70 text-white font-bold text-lg hover:bg-black transition">✕</button>
+            <img id="modal-img" src="" alt="Büyük Görünüm" class="w-full max-h-[80vh] object-contain bg-gray-900">
+            <p id="modal-caption" class="p-4 text-center font-semibold text-gray-800 bg-white"></p>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // Sekme Değiştirme Mantığı
+        function openTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+            document.getElementById(tabId).classList.remove('hidden');
+            document.getElementById('btn-' + tabId).classList.add('active');
+        }
+
+        // Görsel Büyütme Penceresi
+        function openModal(src, caption) {
+            document.getElementById('modal-img').src = src;
+            document.getElementById('modal-caption').innerText = caption;
+            const modal = document.getElementById('image-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('image-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Bilgi Yarışması Mantığı (10 Soru)
+        const questions = [
+            {
+                q: "1925 yılından önce Bursa'nın simgesi olan dağın eski adı neydi?",
+                options: ["Olimpos Dağı", "Keşiş Dağı", "Kervan Dağı", "Bursa Dağı"],
+                answer: 1
+            },
+            {
+                q: "Dr. Osman Şevki Uludağ, tıp tarihinde hangi alandaki öncü uzmanlık çalışmalarıyla bilinir?",
+                options: ["Kardiyoloji", "Çocuk Hastalıkları", "Röntgen (Radyoloji)", "Göz Hastalıkları"],
+                answer: 2
+            },
+            {
+                q: "Osman Şevki Bey tıp, edebiyat ve tarih alanlarındaki başarılarının yanı sıra hangi enstrümanı ustalıkla icra etmiştir?",
+                options: ["Keman", "Kanun", "Ney", "Ud"],
+                answer: 2
+            },
+            {
+                q: "Dr. Osman Şevki'nin Bursa'nın kültürel hafızasına kazandırdığı ve şehrimizin güzelliklerini anlattığı ünlü kitabının adı nedir?",
+                options: ["Yeşil Bursa", "Bursa ve Uludağ", "Osmanlı'nın Başkenti", "Tarihi Şehir"],
+                answer: 1
+            },
+            {
+                q: "Bir bilim insanının müziğe ve sanata da vakit ayırması, hangi kavramın en iyi örneğidir?",
+                options: ["Polimat (Çok Yönlülük)", "Teknoloji Bağımlılığı", "Gelenekselcilik", "Kariyer Odaklılık"],
+                answer: 0
+            },
+            {
+                q: "Osman Şevki Bey'in hayatı boyunca kaç civarında musiki bestesi yaptığı bilinmektedir?",
+                options: ["30", "55", "120", "300"],
+                answer: 2
+            },
+            {
+                q: "Dr. Osman Şevki Uludağ, Kurtuluş Savaşı yıllarında orduda hangi görevde bulunmuştur?",
+                options: ["Piyade Komutanı", "Tabip Binbaşı", "Topçu Yüzbaşı", "İstihbarat Şefi"],
+                answer: 1
+            },
+            {
+                q: "1925 yılında dağın isminin 'Uludağ' olmasını hangi komisyonda görevliyken teklif etmiştir?",
+                options: ["Tarih Kurumu", "Milli Eğitim Bakanlığı", "Sağlık Encümeni", "Coğrafya Encümeni"],
+                answer: 3
+            },
+            {
+                q: "Osman Şevki Bey, Türkiye Büyük Millet Meclisi'nde hangi şehrin milletvekili olarak görev yapmıştır?",
+                options: ["Bursa", "İstanbul", "Konya", "Edirne"],
+                answer: 2
+            },
+            {
+                q: "Soyadı Kanunu çıktıktan sonra 'Uludağ' soyadını alması onun hangi özelliğini vurgular?",
+                options: ["Dağcılık sporuna merakını", "Bursa'ya ve kültürel mirasa olan derin bağlılığını", "Tıp tarihindeki başarısını", "Sert mizacını"],
+                answer: 1
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+
+        function startQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            document.getElementById('score').innerText = score;
+            document.getElementById('quiz-container').classList.remove('hidden');
+            document.getElementById('result-container').classList.add('hidden');
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            const q = questions[currentQuestion];
+            document.getElementById('question-count').innerText = `Soru ${currentQuestion + 1} / ${questions.length}`;
+            document.getElementById('question-text').innerText = q.q;
+            
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+            
+            q.options.forEach((opt, index) => {
+                const btn = document.createElement('button');
+                btn.innerText = opt;
+                btn.className = "quiz-btn w-full p-4 text-left rounded-xl border-2 border-indigo-100 bg-indigo-50 text-indigo-900 font-semibold transition-all duration-200 hover:bg-indigo-100 hover:border-indigo-300 focus:outline-none shadow-sm";
+                btn.onclick = () => checkAnswer(index, btn);
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(selectedIndex, btnElement) {
+            const correctIndex = questions[currentQuestion].answer;
+            const buttons = document.querySelectorAll('.quiz-btn');
+            
+            buttons.forEach(btn => btn.disabled = true); 
+            
+            if(selectedIndex === correctIndex) {
+                btnElement.classList.remove('bg-indigo-50', 'border-indigo-100', 'text-indigo-900');
+                btnElement.classList.add('bg-emerald-500', 'border-emerald-600', 'text-white');
+                score += 10;
+                document.getElementById('score').innerText = score;
+            } else {
+                btnElement.classList.remove('bg-indigo-50', 'border-indigo-100', 'text-indigo-900');
+                btnElement.classList.add('bg-red-500', 'border-red-600', 'text-white');
+                
+                buttons[correctIndex].classList.remove('bg-indigo-50', 'border-indigo-100', 'text-indigo-900');
+                buttons[correctIndex].classList.add('bg-emerald-500', 'border-emerald-600', 'text-white');
+            }
+            
+            setTimeout(() => {
+                currentQuestion++;
+                if(currentQuestion < questions.length) {
+                    loadQuestion();
+                } else {
+                    showResult();
+                }
+            }, 1200);
+        }
+
+        function showResult() {
+            document.getElementById('quiz-container').classList.add('hidden');
+            document.getElementById('result-container').classList.remove('hidden');
+            document.getElementById('final-score').innerText = score;
+        }
+
+        // Word'e Dışa Aktarma Fonksiyonu (Reflektif Düşünme)
+        function exportToWord() {
+            const studentName = document.getElementById('student-name').value;
+            const reflection = document.getElementById('student-reflection').value;
+            const warningEl = document.getElementById('form-warning');
+            
+            if (!studentName || !reflection) {
+                warningEl.innerText = "Lütfen Word dosyası oluşturmadan önce adınızı ve düşüncelerinizi yazın.";
+                warningEl.classList.remove('hidden');
+                return;
+            }
+            warningEl.classList.add('hidden');
+
+            const header = "<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><title>İlham Raporu</title></head><body>";
+            const footer = "</body></html>";
+            
+            const content = `
+                <h1 style="color: #4f46e5; text-align: center; font-family: sans-serif;">Dr. Osman Şevki Uludağ - Benim İlhamım</h1>
+                <p style="font-family: sans-serif; font-size: 12pt;"><strong>Öğrenci Adı:</strong> ${studentName}</p>
+                <p style="font-family: sans-serif; font-size: 12pt;"><strong>Tarih:</strong> ${new Date().toLocaleDateString('tr-TR')}</p>
+                <hr>
+                <h2 style="font-family: sans-serif; color: #333;">Dr. Osman Şevki Uludağ'dan Aldığım İlham:</h2>
+                <p style="font-family: sans-serif; font-size: 14pt; line-height: 1.6;">${reflection.replace(/\n/g, '<br>')}</p>
+            `;
+            
+            const sourceHTML = header + content + footer;
+            
+            const blob = new Blob(['\ufeff', sourceHTML], {
+                type: 'application/msword'
+            });
+            
+            const url = 'data:application/vnd.ms-word;charset=utf-8,' + encodeURIComponent(sourceHTML);
+            const downloadLink = document.createElement("a");
+            
+            document.body.appendChild(downloadLink);
+            
+            if(navigator.msSaveOrOpenBlob){
+                navigator.msSaveOrOpenBlob(blob, `${studentName}_Ilham_Notu.doc`);
+            } else {
+                downloadLink.href = url;
+                downloadLink.download = `${studentName.replace(/\s+/g, '_')}_Ilham_Notu.doc`;
+                downloadLink.click();
+            }
+            
+            document.body.removeChild(downloadLink);
+        }
+        
+        startQuiz();
+    </script>
+</body>
+</html>
